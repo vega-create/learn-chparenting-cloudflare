@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { INTER_UNITS } from "@/data/intermediate";
 import { GEPT_INTERMEDIATE_GUIDES } from "@/data/guides/gept-intermediate-guides";
 import GuideOverviewClient from "./GuideOverviewClient";
+import { GuideUnitDetails } from "@/components/seo/GuideUnitDetails";
 
 export const metadata: Metadata = {
   title: "GEPT 中級家長陪伴指南 | learn.chparenting.com",
@@ -18,6 +19,13 @@ export default function Page() {
     learningGoal: GEPT_INTERMEDIATE_GUIDES[u.id]?.learningGoal || "",
   }));
 
+  const fullUnits = INTER_UNITS.map((u) => ({
+    id: u.id,
+    title: u.title,
+    href: `/intermediate/guide/unit-${String(u.id).padStart(2, "0")}`,
+    guide: GEPT_INTERMEDIATE_GUIDES[u.id],
+  }));
+
   return (
     <GuideOverviewClient
       toolName="GEPT 中級"
@@ -25,6 +33,7 @@ export default function Page() {
       toolSlug="gept"
       ebookSlug="gept-intermediate"
       units={units}
+      details={<GuideUnitDetails toolName="GEPT 中級" units={fullUnits} />}
     />
   );
 }

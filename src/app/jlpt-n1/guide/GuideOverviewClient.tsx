@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import EbookModal from "@/components/EbookModal";
 
 interface UnitSummary {
@@ -17,9 +17,11 @@ interface Props {
   toolSlug: string;
   ebookSlug: string;
   units: UnitSummary[];
+  /** 伺服器端渲染的單元陪伴重點（GuideUnitDetails），放在單元清單下方 */
+  details?: ReactNode;
 }
 
-export default function GuideOverviewClient({ toolName, level, toolSlug, ebookSlug, units }: Props) {
+export default function GuideOverviewClient({ toolName, level, toolSlug, ebookSlug, units, details }: Props) {
   const [ebookOpen, setEbookOpen] = useState(false);
   const basePath = toolSlug === "gept" ? `/${level}` : `/jlpt-${level}`;
 
@@ -59,6 +61,8 @@ export default function GuideOverviewClient({ toolName, level, toolSlug, ebookSl
           </a>
         ))}
       </div>
+      {details}
+
       <EbookModal toolName={toolName} ebookSlug={ebookSlug} isOpen={ebookOpen} onClose={() => setEbookOpen(false)} />
     </div>
   );

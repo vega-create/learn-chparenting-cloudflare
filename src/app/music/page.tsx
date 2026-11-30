@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AdSlot from "@/components/AdSlot";
+import { TopicOutline } from "@/components/seo/TopicOutline";
 import Link from "next/link";
 import { MUSIC_LEVELS, getTotalQuestionCount } from "@/data/music";
 import SubjectVisitTracker from "@/components/SubjectVisitTracker";
@@ -88,6 +89,16 @@ export default function MusicPage() {
             );
           })}
         </div>
+
+        <TopicOutline heading="各篇主題與觀念一覽" intro="每個主題先看觀念說明，再做題目。"
+          groups={MUSIC_LEVELS.map((level) => ({
+            title: level.title,
+            items: level.topics.map((t) => ({
+              title: `${t.icon} ${t.title}`, desc: t.description, href: `/music/${level.id}/${t.id}`,
+              meta: `${t.questions.length} 題`,
+              points: (t.concepts || []).map((c) => `${c.title}：${c.explanation}`),
+            })),
+          }))} />
 
         <AdSlot unit="list" />
 

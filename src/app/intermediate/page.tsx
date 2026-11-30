@@ -6,6 +6,7 @@ import { unitImage } from "@/data/unit-images";
 import type { Metadata } from "next";
 import { GeptLevelNav } from "@/components/GeptLevelNav";
 import { UnitStudyFlow } from "@/components/UnitStudyFlow";
+import { UnitOutline } from "@/components/seo/UnitOutline";
 import { GeptExamBanner } from "@/components/GeptExamBanner";
 import { ToolStructuredData } from "@/components/ToolStructuredData";
 
@@ -53,6 +54,7 @@ export default function ElementaryPage() {
 
       <AdSlot unit="list" />
 
+      <UnitOutline levelSlug="intermediate" basePath="/intermediate" units={UNITS.map((u) => ({ id: u.id, title: u.title, grammar: u.grammar, vocabCount: u.vocab.length }))} />
       <section className="mt-10 p-6 bg-white rounded-2xl border border-slate-200">
         <h2 className="text-lg font-bold text-slate-800 mb-2">關於這個題庫</h2>
         <p className="text-slate-600 leading-relaxed mb-3">給準備 GEPT 全民英檢中級的人免費練習：國高中生，或想考證照、進修英文的大人都適用。題庫涵蓋中級程度的單字、文法、聽力、閱讀，完整對應英檢中級考試範圍。每個單元可下載練習單 PDF，搭配線上練習反覆熟悉題型。不需要帳號，免費直接開始。</p>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AdSlot from "@/components/AdSlot";
+import { TopicOutline } from "@/components/seo/TopicOutline";
 import RelatedPosts from "@/components/RelatedPosts";
 import { MATH_TOPICS } from "@/data/math/topics";
 import SubjectVisitTracker from "@/components/SubjectVisitTracker";
@@ -138,6 +139,12 @@ export default function MathPage() {
             ))}
           </ul>
         </section>
+
+        <TopicOutline heading="八個主題的觀念一覽" intro="每個主題的觀念說明、練習題數與適合年級，取自題庫本身。"
+          groups={[{ title: "數學主題", items: MATH_TOPICS.map((t) => ({
+            title: `${t.icon} ${t.title}`, meta: `${t.grade} · ${t.concepts.length} 個觀念 · ${t.practices.length} 題練習 · 限時挑戰`, href: `/math/${t.id}`,
+            points: t.concepts.map((c) => `${c.title}：${c.explanation}`),
+          })) }]} />
 
         <AdSlot unit="list" />
 

@@ -6,6 +6,7 @@ import { unitImage } from "@/data/unit-images";
 import type { Metadata } from "next";
 import { GeptLevelNav } from "@/components/GeptLevelNav";
 import { UnitStudyFlow } from "@/components/UnitStudyFlow";
+import { UnitOutline } from "@/components/seo/UnitOutline";
 import SubjectVisitTracker from "@/components/SubjectVisitTracker";
 import { GeptExamBanner } from "@/components/GeptExamBanner";
 import { ToolStructuredData } from "@/components/ToolStructuredData";
@@ -55,6 +56,7 @@ export default function ElementaryPage() {
 
       <AdSlot unit="list" />
 
+      <UnitOutline levelSlug="elementary" basePath="/elementary" units={UNITS.map((u) => ({ id: u.id, title: u.title, grammar: u.grammar, vocabCount: u.vocab.length }))} />
       <section className="mt-10 p-6 bg-white rounded-2xl border border-slate-200">
         <h2 className="text-lg font-bold text-slate-800 mb-2">關於這個題庫</h2>
         <p className="text-slate-600 leading-relaxed mb-3">給準備 GEPT 全民英檢初級的人免費練習：國小高年級、國中生，或想重新打好英文基礎的大人都適用。題庫涵蓋單字、文法、聽力、閱讀四大題型，完整對應英檢初級考試範圍。每個單元練習完成後，可下載練習單 PDF 在紙上再練一次，線上線下搭配，學習效果更好。不需要帳號，免費直接開始練習。</p>

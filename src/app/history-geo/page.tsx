@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AdSlot from "@/components/AdSlot";
+import { TopicOutline } from "@/components/seo/TopicOutline";
 import Link from "next/link";
 import { HISTORY_GEO_REGIONS, getTotalQuestionCount } from "@/data/history-geo";
 import SubjectVisitTracker from "@/components/SubjectVisitTracker";
@@ -95,6 +96,16 @@ export default function HistoryGeoPage() {
             );
           })}
         </div>
+
+        <TopicOutline heading="各篇主題內容一覽" intro="題數會隨題庫更新。"
+          groups={HISTORY_GEO_REGIONS.map((region) => ({
+            title: region.title,
+            items: region.topics.map((t) => ({
+              title: `${t.icon} ${t.title}`, desc: t.description, href: `/history-geo/${region.id}/${t.id}`,
+              meta: [`${t.questions.length} 題`, t.readings?.length ? `${t.readings.length} 篇閱讀` : ""].filter(Boolean).join(" · "),
+              points: t.questions.slice(0, 2).map((q) => `例題：${q.s}`),
+            })),
+          }))} />
 
         <AdSlot unit="list" />
 

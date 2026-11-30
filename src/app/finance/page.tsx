@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import AdSlot from "@/components/AdSlot";
+import { TopicOutline } from "@/components/seo/TopicOutline";
+import { FINANCE_SEO } from "@/data/finance/seo";
 import Link from "next/link";
 import { FINANCE_MODULES } from "@/data/finance/modules";
 import SubjectVisitTracker from "@/components/SubjectVisitTracker";
@@ -87,6 +89,12 @@ export default function FinancePage() {
             ))}
           </ol>
         </section>
+
+        <TopicOutline heading="六個模組各在做什麼" intro="說明取自各模組頁，描述工具實際的操作內容。"
+          groups={[{ title: "兒童理財模組", items: FINANCE_MODULES.map((m) => {
+            const seo = FINANCE_SEO.find((x) => x.id === m.id);
+            return { title: `${m.title}`, meta: TYPE_LABEL[m.type] || m.type, desc: seo?.intro || m.description, href: `/finance/${m.id}`, points: seo?.points.slice(0, 3) };
+          }) }]} />
 
         <AdSlot unit="list" />
 

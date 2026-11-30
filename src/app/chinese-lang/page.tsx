@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AdSlot from "@/components/AdSlot";
+import { TopicOutline } from "@/components/seo/TopicOutline";
 import RelatedPosts from "@/components/RelatedPosts";
 import Link from "next/link";
 import { CHINESE_GRADES, getTotalQuestionCount } from "@/data/chinese-lang";
@@ -129,6 +130,16 @@ export default function ChineseLangPage() {
             <li className="flex gap-3"><span className="w-7 h-7 shrink-0 rounded-full bg-white text-[#2457A7] font-bold flex items-center justify-center">3</span><span>挑戰<strong className="text-[#263238]">閱讀理解</strong>，訓練分析能力</span></li>
           </ol>
         </section>
+
+        <TopicOutline heading="各年級主題內容一覽" intro="題數會隨題庫更新。"
+          groups={CHINESE_GRADES.map((grade) => ({
+            title: grade.title,
+            items: grade.topics.map((t) => ({
+              title: `${t.icon} ${t.title}`, desc: t.description, href: `/chinese-lang/${grade.id}/${t.id}`,
+              meta: [`${t.questions.length} 題`, t.readings?.length ? `${t.readings.length} 篇閱讀` : "", t.listening?.length ? `${t.listening.length} 題聽力` : ""].filter(Boolean).join(" · "),
+              points: t.questions.slice(0, 2).map((q) => `例題：${q.s}`),
+            })),
+          }))} />
 
         <AdSlot unit="list" />
 

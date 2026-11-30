@@ -176,13 +176,12 @@ export default function FAQPage() {
                   <span className="flex-1 font-bold text-[#263238] md:text-lg">{item.q}</span>
                   <InfoIcon name="chevron" size={20} className={`text-[#52616B] transition ${open ? "rotate-180" : ""}`} />
                 </button>
-                {open && (
-                  <div className="px-4 pb-4 md:px-5 md:pb-5">
-                    <div className="rounded-xl bg-[#FDF3F6] px-4 py-3.5 text-[#263238] leading-7">
-                      {item.a}
-                    </div>
+                {/* 答案一律輸出在 HTML 裡（收合時用 hidden），搜尋引擎才看得到 */}
+                <div hidden={!open} className="px-4 pb-4 md:px-5 md:pb-5">
+                  <div className="rounded-xl bg-[#FDF3F6] px-4 py-3.5 text-[#263238] leading-7">
+                    {item.a}
                   </div>
-                )}
+                </div>
               </div>
             );
           })}

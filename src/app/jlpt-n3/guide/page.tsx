@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { N3_UNITS } from "@/data/jlpt-n3";
 import { JLPT_N3_GUIDES } from "@/data/guides/jlpt-n3-guides";
 import GuideOverviewClient from "./GuideOverviewClient";
+import { GuideUnitDetails } from "@/components/seo/GuideUnitDetails";
 
 export const metadata: Metadata = {
   title: "日文 N3 家長陪伴指南 | learn.chparenting.com",
@@ -18,6 +19,13 @@ export default function Page() {
     learningGoal: JLPT_N3_GUIDES[u.id]?.learningGoal || "",
   }));
 
+  const fullUnits = N3_UNITS.map((u) => ({
+    id: u.id,
+    title: u.title,
+    href: `/jlpt-n3/guide/unit-${String(u.id).padStart(2, "0")}`,
+    guide: JLPT_N3_GUIDES[u.id],
+  }));
+
   return (
     <GuideOverviewClient
       toolName="日文 N3"
@@ -25,6 +33,7 @@ export default function Page() {
       toolSlug="japanese"
       ebookSlug="japanese-n3"
       units={units}
+      details={<GuideUnitDetails toolName="日文 N3" units={fullUnits} />}
     />
   );
 }

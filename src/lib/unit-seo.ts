@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { NOINDEX_FOLLOW } from "@/lib/seo";
+import { GOOGLE_NOINDEX_FOLLOW } from "@/lib/seo";
 
 /**
  * Shared SEO helpers for every /[level]/unit/[id] page.
@@ -108,7 +108,7 @@ export function generateUnitMetadata(level: LevelInfo, unit: UnitSEOInput | unde
     },
     robots: level.unitPagesIndexable
       ? { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large" }
-      : NOINDEX_FOLLOW,
+      : GOOGLE_NOINDEX_FOLLOW,
   };
 }
 

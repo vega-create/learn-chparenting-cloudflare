@@ -14,7 +14,7 @@ const BASE = process.env.NEXT_PUBLIC_SITE_URL || "https://learn.chparenting.com"
  * 現在的做法（與各頁 robots 設定對齊）：
  *   - 只列：首頁、平台頁、8 個級別總覽、8 個家長指南總覽、6 個科目首頁、全部 blog 文章、
  *     以及「老師的話」已擴寫成單元專屬內容的級別的 unit 頁（目前只有 GEPT 初級）。
- *   - 其他 unit 頁、練習模式頁、桌遊頁等已加 noindex+follow（見 lib/seo.ts 與各 layout），
+ *   - 其他 unit 頁、練習模式頁、桌遊頁等已加只對 Google 的 noindex+follow（lib/seo.ts GOOGLE_NOINDEX_FOLLOW；Bing 照常索引），
  *     頁面與網址都還在，選單與內部連結照舊，改好一個級別就把那個級別加回來。
  *   - INDEXED_UNIT_LEVELS 要和 lib/unit-seo.ts 的 unitPagesIndexable 一致。
  */
@@ -69,6 +69,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/faq", "monthly", 0.6),
     entry("/exam-info", "monthly", 0.7),
     entry("/parent-guide", "monthly", 0.6),
+    // 打字練習：Bing 上一季近 2,000 次曝光的頁，可索引，放回 sitemap
+    entry("/typing-game", "monthly", 0.7),
 
     // Blog
     entry("/blog", "weekly", 0.7),

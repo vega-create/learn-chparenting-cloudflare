@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import AdSlot from "@/components/AdSlot";
+import { TopicOutline } from "@/components/seo/TopicOutline";
+import { BOARD_GAMES } from "@/data/board-games";
 import PageHeader from "@/components/PageHeader";
 import SubjectVisitTracker from "@/components/SubjectVisitTracker";
 import BoardGameCatalog, { type CatalogCategory } from "@/components/BoardGameCatalog";
@@ -82,6 +84,11 @@ export default function BoardGamesPage() {
         <PageHeader bare eyebrow="教育遊戲專區" title="找一款遊戲，動動腦。" image="/images/banners/board-games.webp"
           desc="邏輯、程式、記憶、反應、數學、語言、棋盤共 21 款，大人小孩都能玩，不用下載、不用註冊。" />
         <BoardGameCatalog categories={CATEGORIES} />
+        <TopicOutline heading="每款遊戲在練什麼、適合誰" intro="玩法與適合年齡取自各遊戲頁的規則說明。"
+          groups={[{ title: `${BOARD_GAMES.length} 款遊戲`, items: BOARD_GAMES.map((g) => ({
+            title: `${g.icon} ${g.name}`, meta: `${g.category} · ${g.difficulty}`, desc: g.intro, points: [g.ageNote], href: `/board-games/${g.id}`,
+          })) }]} />
+
         <AdSlot unit="list" />
       </div>
     </div>

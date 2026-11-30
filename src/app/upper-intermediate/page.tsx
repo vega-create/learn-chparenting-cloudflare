@@ -6,6 +6,7 @@ import { unitImage } from "@/data/unit-images";
 import type { Metadata } from "next";
 import { GeptLevelNav } from "@/components/GeptLevelNav";
 import { UnitStudyFlow } from "@/components/UnitStudyFlow";
+import { UnitOutline } from "@/components/seo/UnitOutline";
 
 export const metadata: Metadata = {
   title: "全民英檢中高級免費練習 | 8000+ 單字・進階文法・模擬考 | learn.chparenting.com",
@@ -31,6 +32,7 @@ export default function ElementaryPage() {
         ))}
       </div>
       <AdSlot unit="list" />
+      <UnitOutline levelSlug="upper-intermediate" basePath="/upper-intermediate" units={UNITS.map((u) => ({ id: u.id, title: u.title, grammar: u.grammar, vocabCount: u.vocab.length }))} />
       <UnitStudyFlow />
     </div>
   );

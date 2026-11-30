@@ -9,6 +9,7 @@ import SubjectIcon from "@/components/SubjectIcon";
 import { JlptLevelTabs, JlptModeCards, type JlptLevel } from "@/components/JlptLevelNav";
 import { JlptExamBanner } from "@/components/JlptExamBanner";
 import { UnitStudyFlow } from "@/components/UnitStudyFlow";
+import { UnitOutline } from "@/components/seo/UnitOutline";
 
 /**
  * 日檢級別頁共用版面：精簡頁首 → 級別切換 → 練習模式 → (N5 五十音入門) → 倒數 → 單元 → 關於這個題庫。
@@ -81,6 +82,9 @@ export function JlptLevelBody({
         </section>
 
         <AdSlot unit="list" />
+
+        <UnitOutline levelSlug={`jlpt-${level}`} basePath={`/jlpt-${level}`}
+          units={units.map((u) => ({ id: u.id, title: u.title, subtitle: u.titleJa, grammar: u.grammar, vocabCount: u.vocab.length }))} />
 
         <section className="p-6 bg-white rounded-2xl border border-slate-200">
           <h2 className="text-lg font-bold text-[#263238] border-l-4 border-[#E65E83] pl-3 mb-3">關於這個題庫</h2>

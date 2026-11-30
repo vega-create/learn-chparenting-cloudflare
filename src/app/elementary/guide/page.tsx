@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { UNITS } from "@/data/elementary";
 import { getUnitGuide } from "@/lib/unit-guides";
 import GuideOverviewClient from "./GuideOverviewClient";
+import { GuideUnitDetails } from "@/components/seo/GuideUnitDetails";
 
 export const metadata: Metadata = {
   title: "GEPT 初級家長陪伴指南 | learn.chparenting.com",
@@ -18,6 +19,13 @@ export default function Page() {
     learningGoal: getUnitGuide("elementary", u.id)?.learningGoal || "",
   }));
 
+  const fullUnits = UNITS.map((u) => ({
+    id: u.id,
+    title: u.title,
+    href: `/elementary/guide/unit-${String(u.id).padStart(2, "0")}`,
+    guide: getUnitGuide("elementary", u.id),
+  }));
+
   return (
     <GuideOverviewClient
       toolName="GEPT 初級"
@@ -25,6 +33,7 @@ export default function Page() {
       toolSlug="gept"
       ebookSlug="gept-elementary"
       units={units}
+      details={<GuideUnitDetails toolName="GEPT 初級" units={fullUnits} />}
     />
   );
 }

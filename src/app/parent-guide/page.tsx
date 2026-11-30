@@ -7,6 +7,18 @@ import { N3_UNITS } from "@/data/jlpt-n3";
 import { N2_UNITS } from "@/data/jlpt-n2";
 import { N1_UNITS } from "@/data/jlpt-n1";
 import { getUnitGuide } from "@/lib/unit-guides";
+
+/** 八個級別的單元清單，給「各級別單元一覽」用；主題取自各單元的陪伴指南 */
+const LEVEL_UNITS: { slug: string; name: string; href: string; units: { id: number; title: string }[] }[] = [
+  { slug: "elementary", name: "英檢初級", href: "/elementary/guide", units: EL_UNITS },
+  { slug: "intermediate", name: "英檢中級", href: "/intermediate/guide", units: INTER_UNITS },
+  { slug: "upper-intermediate", name: "英檢中高級", href: "/upper-intermediate/guide", units: UI_UNITS },
+  { slug: "jlpt-n5", name: "日檢 N5", href: "/jlpt-n5/guide", units: N5_UNITS },
+  { slug: "jlpt-n4", name: "日檢 N4", href: "/jlpt-n4/guide", units: N4_UNITS },
+  { slug: "jlpt-n3", name: "日檢 N3", href: "/jlpt-n3/guide", units: N3_UNITS },
+  { slug: "jlpt-n2", name: "日檢 N2", href: "/jlpt-n2/guide", units: N2_UNITS },
+  { slug: "jlpt-n1", name: "日檢 N1", href: "/jlpt-n1/guide", units: N1_UNITS },
+];
 import PageHeader, { SectionTitle } from "@/components/PageHeader";
 import SubjectIcon from "@/components/SubjectIcon";
 import InfoIcon from "@/components/InfoPageIcons";
@@ -84,6 +96,31 @@ export default function ParentGuidePage() {
             <SubjectIcon name="torii" size={24} /> 日文 JLPT
           </a>
         </nav>
+
+        {/* 各級別單元一覽（伺服器端渲染，主題取自各單元指南） */}
+        <section className="bg-white rounded-2xl border border-slate-200 p-5 md:p-7 mb-10">
+          <SectionTitle>各級別的單元一覽</SectionTitle>
+          <p className="text-sm text-[#52616B] -mt-2 mb-4">點開級別就能看到每個單元在學什麼，再進該級別的指南頁看怎麼陪。</p>
+          <div className="space-y-2">
+            {LEVEL_UNITS.map((lv) => (
+              <details key={lv.slug} className="rounded-xl border border-slate-200 px-4 py-3">
+                <summary className="cursor-pointer font-bold text-[#263238]">{lv.name}<span className="ml-2 text-xs font-normal text-[#52616B]">{lv.units.length} 個單元</span></summary>
+                <ol className="list-none p-0 m-0 mt-2 divide-y divide-slate-100 text-sm">
+                  {lv.units.map((u) => {
+                    const g = getUnitGuide(lv.slug, u.id);
+                    return (
+                      <li key={u.id} className="py-1.5 text-[#52616B]">
+                        <span className="font-bold text-[#263238]">第 {u.id} 單元　{u.title}</span>
+                        {g && <span>　—　{g.todayTopic}；{g.learningGoal}</span>}
+                      </li>
+                    );
+                  })}
+                </ol>
+                <Link href={lv.href} className="inline-block mt-2 text-sm font-bold text-[#2457A7] no-underline hover:underline">{lv.name}陪伴指南 →</Link>
+              </details>
+            ))}
+          </div>
+        </section>
 
         {/* 精選陪伴指南 */}
         {FEATURED_UNIT && FEATURED_GUIDE && (
